@@ -15,7 +15,7 @@
 TypeScript 製の軽量な Discord Bot フレームワーク（discord.js ベース）。
 ファイルを置くだけでコマンド・イベント・タスクが読み込まれる、薄い設計です。
 
-作者（みらぐ）の個人プロダクトとして、Qelvorn に所属する形で開発しています。
+作者であるみらぐの個人プロダクトとして、Qelvorn に所属する形で開発しています。
 
 > **注意**: Draft は開発中（0.x）です。公開 API は予告なく変更されることがあります。
 
@@ -742,8 +742,6 @@ npm test            # node:test によるテスト
 ## ライセンス
 
 Apache License 2.0（詳細は [LICENSE](./LICENSE) を参照）
-
----
 
 Draft は Discord Inc. と提携しておらず、同社による承認を受けたものではありません。
 "Discord" は Discord Inc. の商標です。
