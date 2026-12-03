@@ -183,7 +183,7 @@ Discord で `/ping` を実行して `Pong!` が返れば完了です。トーク
 
 The shortest path from installation to a working `/ping`, about five minutes.
 
-> Draft is not published on npm yet (0.1.0, in development). Until it is, `examples/basic-bot` in this repository has the same structure and can be tried as-is (see "Examples"). A scaffolder (`@qelvorn/create-draft`, so `npm create @qelvorn/draft` will generate this quick start) is also in preparation and will be released together with the framework.
+> This quick start can also be generated with the scaffolder: `npm create @qelvorn/draft`. The `examples/basic-bot` in this repository has the same structure and can be tried as-is (see "Examples").
 
 ### 1. Create the project and install
 
