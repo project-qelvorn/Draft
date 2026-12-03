@@ -15,7 +15,7 @@
 TypeScript 製の軽量な Discord Bot フレームワーク（discord.js ベース）。
 ファイルを置くだけでコマンド・イベント・タスクが読み込まれる、薄い設計です。
 
-作者（みらぐ）の個人プロダクトとして、Qelvorn に所属する形で開発しています。
+作者であるみらぐの個人プロダクトとして、Qelvorn に所属する形で開発しています。
 
 > **注意**: Draft は開発中（0.x）です。公開 API は予告なく変更されることがあります。
 
@@ -183,7 +183,7 @@ Discord で `/ping` を実行して `Pong!` が返れば完了です。トーク
 
 The shortest path from installation to a working `/ping`, about five minutes.
 
-> Draft is not published on npm yet (0.1.0, in development). Until it is, `examples/basic-bot` in this repository has the same structure and can be tried as-is (see "Examples"). A scaffolder (`@qelvorn/create-draft`, so `npm create @qelvorn/draft` will generate this quick start) is also in preparation and will be released together with the framework.
+> This quick start can also be generated with the scaffolder: `npm create @qelvorn/draft`. The `examples/basic-bot` in this repository has the same structure and can be tried as-is (see "Examples").
 
 ### 1. Create the project and install
 
@@ -742,8 +742,6 @@ npm test            # node:test によるテスト
 ## ライセンス
 
 Apache License 2.0（詳細は [LICENSE](./LICENSE) を参照）
-
----
 
 Draft は Discord Inc. と提携しておらず、同社による承認を受けたものではありません。
 "Discord" は Discord Inc. の商標です。
