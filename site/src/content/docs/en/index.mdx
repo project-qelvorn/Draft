@@ -1,0 +1,101 @@
+---
+title: Draft
+description: A lightweight Discord bot framework for TypeScript
+template: splash
+hero:
+  tagline: A lightweight Discord bot framework for TypeScript, built on discord.js. Drop files into folders and commands, events, and background tasks are loaded automatically.
+  actions:
+    - text: Quick Start
+      link: /en/quickstart/
+      icon: right-arrow
+      variant: primary
+    - text: GitHub
+      link: https://github.com/project-qelvorn/draft
+      icon: external
+      variant: minimal
+---
+
+import { Card, CardGrid, Tabs, TabItem, LinkCard } from '@astrojs/starlight/components';
+
+## Install
+
+<Tabs>
+	<TabItem label="Scaffolder (recommended)">
+		```bash
+		npm create @qelvorn/draft my-bot
+		cd my-bot
+		npm install
+		```
+	</TabItem>
+	<TabItem label="Manually">
+		```bash
+		npm install @qelvorn/draft discord.js
+		```
+	</TabItem>
+</Tabs>
+
+## A working bot, in full
+
+Commands load automatically when you drop a file into the folder.
+
+```ts
+// src/commands/utility/ping.ts
+import { SlashCommandBuilder } from 'discord.js';
+import { defineCommand } from '@qelvorn/draft';
+
+export default defineCommand({
+  data: new SlashCommandBuilder()
+    .setName('ping')
+    .setDescription('Check the bot latency'),
+  async execute(interaction) {
+    await interaction.reply('Pong!');
+  },
+});
+```
+
+```ts
+// src/index.ts
+import { createFramework } from '@qelvorn/draft';
+
+const app = createFramework({
+  token: process.env.DISCORD_TOKEN!,
+  intents: ['Guilds'],
+  commandsDir,
+  eventsDir,
+  tasksDir,
+});
+
+await app.start();
+```
+
+## Features
+
+<CardGrid>
+	<Card title="File-based loader" icon="rocket">
+		Drop files into `commands/`, `events/`, and `tasks/` and they are loaded automatically. Categories are subfolders, and one broken module does not take the whole bot down.
+	</Card>
+	<Card title="Declarative guards" icon="approve-check">
+		Cooldowns, permissions, bot-wide roles, and server roles, written on the command definition. OR conditions (`anyOf`) and folder guards (`_guard.ts`) included.
+	</Card>
+	<Card title="Middleware" icon="puzzle">
+		Dedicated middleware pipelines for commands and Autocomplete, with guards applied before command-level hooks.
+	</Card>
+	<Card title="Bot roles & hierarchy" icon="star">
+		Define bot-wide roles; `owner` is resolved automatically from the application owner. `roleHierarchy` expresses rank between roles.
+	</Card>
+	<Card title="Multilingual messages" icon="translate">
+		English and Japanese catalogs built in, resolved from the invoker's locale. Overridable and extensible.
+	</Card>
+	<Card title="Lifecycle" icon="setting">
+		Attach DB connect/disconnect to `onStart` / `onStop`. The framework never calls `process.exit` on its own.
+	</Card>
+</CardGrid>
+
+Draft is a thin framework for small bots where Sapphire would be overkill. Draft is a personal product by Miragu, affiliated with Qelvorn. The full documentation is in Japanese; the Quick Start is available in English.
+
+<CardGrid>
+	<LinkCard title="Quick Start" description="From installation to a working /ping in about five minutes" href="/en/quickstart/" />
+	<LinkCard title="GitHub" description="Source, issues, and releases" href="https://github.com/project-qelvorn/draft" />
+</CardGrid>
+
+> This project is not affiliated with Discord Inc.

@@ -1,0 +1,132 @@
+---
+title: Draft
+description: TypeScript 製の軽量な Discord Bot フレームワーク
+template: splash
+hero:
+  tagline: ファイルを置くだけでコマンド・イベント・タスクが読み込まれる、薄い Discord Bot フレームワーク（discord.js ベース）
+  actions:
+    - text: クイックスタート
+      link: /quickstart/
+      icon: right-arrow
+      variant: primary
+    - text: 宣言的ガードを見る
+      link: /guides/guards/
+      icon: approve-check
+    - text: GitHub
+      link: https://github.com/project-qelvorn/draft
+      icon: external
+      variant: minimal
+---
+
+import { Card, CardGrid, Tabs, TabItem, LinkCard } from '@astrojs/starlight/components';
+
+## 導入
+
+<Tabs>
+	<TabItem label="テンプレート（推奨）">
+		```bash
+		npm create @qelvorn/draft my-bot
+		cd my-bot
+		npm install
+		```
+	</TabItem>
+	<TabItem label="プロジェクトに追加">
+		```bash
+		npm install @qelvorn/draft discord.js
+		```
+	</TabItem>
+</Tabs>
+
+## これだけで動きます
+
+コマンドは、フォルダにファイルを置くだけで読み込まれます。
+
+```ts
+// src/commands/utility/ping.ts
+import { SlashCommandBuilder } from 'discord.js';
+import { defineCommand } from '@qelvorn/draft';
+
+export default defineCommand({
+  data: new SlashCommandBuilder()
+    .setName('ping')
+    .setDescription('Bot の応答速度を確認します'),
+  async execute(interaction) {
+    await interaction.reply('Pong!');
+  },
+});
+```
+
+```ts
+// src/index.ts
+import { createFramework } from '@qelvorn/draft';
+
+const app = createFramework({
+  token: process.env.DISCORD_TOKEN!,
+  intents: ['Guilds'],
+  commandsDir,
+  eventsDir,
+  tasksDir,
+});
+
+await app.start();
+```
+
+## 特徴
+
+<CardGrid>
+	<Card title="ファイル配置ローダー" icon="rocket">
+		`commands/`、`events/`、`tasks/` にファイルを置くだけで自動読み込み。カテゴリはサブフォルダで表現でき、1つのモジュールが壊れても全体は落ちません。
+	</Card>
+	<Card title="宣言的ガード" icon="approve-check">
+		クールダウン、権限、Bot 役職、サーバーロールをコマンド定義に書くだけで効きます。条件の OR（`anyOf`）やフォルダ単位のガード（`_guard.ts`）も使えます。
+	</Card>
+	<Card title="ミドルウェア" icon="puzzle">
+		通常のコマンドと Autocomplete に専用 Middleware を用意。Guard の後に実行し、用途に合った実行順序を保ちます。
+	</Card>
+	<Card title="Bot 役職と階層" icon="star">
+		Bot 固有の役職を定義でき、`owner` はアプリ所有者から自動解決。`roleHierarchy` で上下関係も表現できます。
+	</Card>
+	<Card title="多言語の標準文面" icon="translate">
+		エラーやガードの応答は英語・日本語のカタログを内蔵し、実行者のロケールで返ります。上書きや他言語の追加もできます。
+	</Card>
+	<Card title="ライフサイクル" icon="setting">
+		`onStart` / `onStop` に DB の接続・切断などをぶら下げられます。フレームワークは勝手に `process.exit` しません。
+	</Card>
+	<Card title="コンポーネント" icon="puzzle">
+		ボタン・セレクトメニュー・モーダルを `components/` に置くと、customId で振り分けられます。ガードも効きます。
+	</Card>
+	<Card title="サブコマンド" icon="list-format">
+		`subcommands` で振り分け（専用ガードも可）、`autocomplete` で入力候補にも対応。コンテキストメニューコマンドも置けます。
+	</Card>
+</CardGrid>
+
+## ガードは定義に書くだけ
+
+```ts
+export default defineCommand({
+  data: /* ... */,
+  // Bot 役職 admin を持つか、ManageMessages 権限を持つか、どちらかで実行できる
+  anyOf: [
+    { roles: ['admin'] },
+    { permissions: ['ManageMessages'] },
+  ],
+  cooldown: 10,
+});
+```
+
+権限（`permissions`）を書けば、Discord 側の表示にも連動して、持っていない人にはコマンド自体が見えなくなります。
+
+## 位置づけ
+
+Draft は「既存のフレームワークが過剰な、単機能〜小規模 Bot 向け」の薄いフレームワークです。多機能化では競いません。薄さ・分かりやすさ・日本語ドキュメントが強みです。
+
+<CardGrid>
+	<LinkCard title="クイックスタート" description="導入から /ping が返るまで、5分の最短導線" href="/quickstart/" />
+	<LinkCard title="宣言的ガード" description="権限・役職・クールダウンの書き方と組み合わせ" href="/guides/guards/" />
+	<LinkCard title="サンプル" description="basic-bot と、Drizzle を組み合わせた with-drizzle" href="/examples/" />
+	<LinkCard title="主なオプションと API" description="createFramework のオプションと define ヘルパー" href="/reference/api/" />
+</CardGrid>
+
+Draft は作者であるみらぐの個人プロダクトとして、Qelvorn に所属する形で開発しています。
+
+> Draft は Discord Inc. の公式製品ではありません（This project is not affiliated with Discord Inc.）。

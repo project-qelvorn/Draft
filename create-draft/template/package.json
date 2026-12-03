@@ -1,0 +1,24 @@
+{
+  "dependencies": {
+    "@qelvorn/draft": "^0.1.0",
+    "discord.js": "^14.28.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "dotenv": "^18.0.10",
+    "tsx": "^4.23.15",
+    "typescript": "^6.0.3"
+  },
+  "name": "my-draft-bot",
+  "private": true,
+  "scripts": {
+    "deploy": "tsx src/index.ts --deploy",
+    "dev": "tsx watch src/index.ts",
+    "start": "tsx src/index.ts"
+  },
+  "type": "module",
+  "version": "0.1.0",
+  "engines": {
+    "node": ">=24.17.0"
+  }
+}
