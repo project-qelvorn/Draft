@@ -111,6 +111,8 @@ export interface GuardSpec {
   allowInDm?: boolean;
   /** true の場合、DM では実行できない。 */
   guildOnly?: boolean;
+  /** true の場合、サーバー内では実行できない（DM 専用）。 */
+  dmOnly?: boolean;
   /**
    * 実行に必要な Bot 役職（FrameworkOptions.roles で定義。組み込みの 'owner' も使える）。
    * いずれか1つを持っていれば実行できる。サーバーの権限とは別軸の、Bot 固有の役職。

@@ -1,6 +1,6 @@
 {
   "name": "@qelvorn/draft",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A lightweight Discord.js framework for TypeScript bots",
   "author": "Miragu",
   "license": "Apache-2.0",
