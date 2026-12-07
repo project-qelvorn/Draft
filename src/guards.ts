@@ -187,6 +187,10 @@ export function createGuardEvaluator(deps: GuardDeps): GuardEvaluator {
       return { ok: false, deny: { key: 'guildOnly' } };
     }
 
+    if (spec.dmOnly && interaction.inGuild()) {
+      return { ok: false, deny: { key: 'dmOnly' } };
+    }
+
     // 解決関数・述語へ渡す情報（この層の評価で1回だけ組み立てる）
     const info: GuardResolverInteraction = {
       user: interaction.user,

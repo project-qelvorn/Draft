@@ -213,6 +213,30 @@ describe('dispatcher + middleware + guards', () => {
     app.client.destroy();
   });
 
+  it('dmOnly はサーバー内で拒否し、DM で実行する', async () => {
+    const { app, handler } = setup();
+    let executions = 0;
+    const counting = async () => {
+      executions += 1;
+    };
+    app.client.commands.set('test', makeCommand({ name: 'test', dmOnly: true, execute: counting }));
+    const guild = fakeInteraction(app, {});
+    await handler(guild.fake as unknown as Interaction);
+    assert.equal(executions, 0);
+    assert.match(guild.replies[0]?.content ?? '', /only be used in DMs/);
+
+    const dm = fakeInteraction(app, { inGuild: false, locale: 'ja' });
+    await handler(dm.fake as unknown as Interaction);
+    assert.equal(executions, 1);
+
+    // サーバー内では日本語の文面でも拒否する
+    const guildJa = fakeInteraction(app, { locale: 'ja' });
+    await handler(guildJa.fake as unknown as Interaction);
+    assert.equal(executions, 1);
+    assert.match(guildJa.replies[0]?.content ?? '', /DMでのみ使用できます/);
+    app.client.destroy();
+  });
+
   it('permissions は DM で拒否するが、allowInDm では DM のチェックを素通りする', async () => {
     const { app, handler } = setup();
     let executions = 0;

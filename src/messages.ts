@@ -10,6 +10,7 @@ export type StandardMessageKey =
   | 'cooldown'
   | 'permissionDenied'
   | 'guildOnly'
+  | 'dmOnly'
   | 'roleDenied';
 
 /** 1ロケール分の標準文面。`{name}` 形式のプレースホルダを vars で置換する。 */
@@ -21,6 +22,7 @@ export const builtinMessages: Record<string, FrameworkMessages> = {
     cooldown: 'Please wait {seconds} more second(s) before using this command again.',
     permissionDenied: 'You do not have permission to use this command.',
     guildOnly: 'This command can only be used in a server.',
+    dmOnly: 'This command can only be used in DMs.',
     roleDenied: 'You do not have the role required to use this command.',
   },
   ja: {
@@ -28,6 +30,7 @@ export const builtinMessages: Record<string, FrameworkMessages> = {
     cooldown: 'このコマンドはあと {seconds} 秒待ってから実行してください。',
     permissionDenied: 'このコマンドを実行する権限がありません。',
     guildOnly: 'このコマンドはサーバー内でのみ使用できます。',
+    dmOnly: 'このコマンドはDMでのみ使用できます。',
     roleDenied: 'このコマンドの実行に必要な役職がありません。',
   },
 };

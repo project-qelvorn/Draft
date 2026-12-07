@@ -10,6 +10,7 @@ description: cooldown、permissions、roles などの宣言的ガードと表示
 | `cooldown: [{ limit: 1, windowSeconds: 10 }, { limit: 100, windowSeconds: 86400 }]` | 配列で複数の上限を同時に課せる（すべて満たす必要があり、それぞれ独立に数える） |
 | `permissions: ['ManageMessages']` | 権限を持つメンバーだけ実行可（PermissionFlagsBits のキー名か値）。表示にも連動します（下記） |
 | `guildOnly: true` | DM では実行不可 |
+| `dmOnly: true` | サーバー内では実行不可（DM 専用） |
 | `roles: ['admin']` | 指定した Bot 役職のいずれかを持つユーザーだけ実行可 |
 | `guildRoles: ['ロールID']` | そのサーバーで指定した Discord ロールのいずれかを持つメンバーだけ実行可（DM では実行不可） |
 | `guildRolesOrAbove: ['ロールID']` | そのサーバーで指定したロール**以上**の順位のロールを持つメンバーだけ実行可（DM では実行不可） |
